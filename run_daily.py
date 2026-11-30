@@ -10,6 +10,8 @@ ROOT = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "collectors")); sys.path.insert(0, str(ROOT / "scoring"))
 import common
 from score import evaluate, GATE
+sys.path.insert(0, str(ROOT / "tools"))
+import company_boards
 
 REPORT_DIR = pathlib.Path(os.environ.get("JOB_REPORT_DIR", ROOT / "reports"))
 
@@ -34,7 +36,9 @@ def build_report(started):
     now = datetime.datetime.now()
     L = [f"# Job Search Daily Report: {now.strftime('%A, %B %d, %Y').replace(' 0', ' ')}",
          f"Run {started.strftime('%I:%M %p').lstrip('0')} to {now.strftime('%I:%M %p').lstrip('0')}. Boards searched: {st['boards']}.",
-         "", "## Summary", "", "| Step | Jobs |", "|---|---|",
+         ""]
+    L += company_boards.reminder()
+    L += ["## Summary", "", "| Step | Jobs |", "|---|---|",
          f"| Found (title matches your search) | {st['found']} |",
          f"| Excluded by your criteria | {excluded_total} |",
          f"| Already in your tracker | {tracked} |",
@@ -83,6 +87,8 @@ def main():
     for r in shortlist:
         print(f"  {r['fit']} | {r['company']} | {r['title']} | {money(r['smin'], r['smax'])}")
     print(f"\nReport saved: {path}")
+    if "## Weekly reminder" in path.read_text():
+        print("Weekly reminder: some companies have no job board. See the top of the report.")
     if shortlist:
         src_type = (common.load("tracker_map.json").get("source") or {}).get("type")
         if src_type == "csv": print("Next: python3 tools/export_shortlist.py  (rows to paste into your CSV tracker)")

@@ -13,12 +13,18 @@ def greenhouse(token, wanted):
 def _yearly(v, interval):
     return int(v) if v and "year" in str(interval or "").lower() else None
 
+def lever_text(j):
+    """The whole posting: description, requirement lists and closing section (which often holds pay and
+    the states a remote job is open to)."""
+    lists = " ".join(f'{l.get("text", "")}: {strip_html(l.get("content", ""))}' for l in j.get("lists") or [])
+    return " ".join(x for x in (j.get("descriptionPlain"), lists, j.get("additionalPlain")) if x)
+
 def lever(token, wanted):
     for j in get(f"https://api.lever.co/v0/postings/{token}?mode=json") or []:
         if not wanted(j.get("text", "")): continue
         sr = j.get("salaryRange") or {}
         yield dict(title=j.get("text", ""), loc=(j.get("categories") or {}).get("location") or "", url=j.get("hostedUrl"),
-                   plain=j.get("descriptionPlain") or "", wt=(j.get("workplaceType") or "").lower(),
+                   plain=lever_text(j), wt=(j.get("workplaceType") or "").lower(),
                    smin=_yearly(sr.get("min"), sr.get("interval")), smax=_yearly(sr.get("max"), sr.get("interval")))
 
 def ashby(token, wanted):
