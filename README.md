@@ -229,6 +229,8 @@ python3 run_daily.py
 This collects from every known board, scores the results, and saves a report to `reports/report_YYYY-MM-DD.md`
 (set `JOB_REPORT_DIR` to save it somewhere else, such as a folder you share with Claude). The report shows:
 
+- **Weekly reminder:** once a week, if any company still has no job board, the report starts with a reminder to
+  look them up (see "Companies without a job board" below).
 - **Summary:** jobs found (titles matching your search), excluded by your criteria, already in your tracker, and the number that qualify for your tracker. The numbers add up, so you can see where every job went.
 - **Excluded, by reason:** for example "Outside the US: 8", "Onsite in home area: 5", "Pay tops out under $90,000: 3".
 - **Qualifying jobs:** Fit Score, link, location, pay and flags.
@@ -250,6 +252,20 @@ Flags you may see on a job:
 - `single figure, check`: only one dollar amount was found, so it may not be the salary.
 - `check location`: listed as remote, but the country isn't clear.
 - `check if hybrid`: in your home area, but the posting doesn't say remote, hybrid or onsite. It is scored like a hybrid job.
+
+#### Companies without a job board
+
+Look these up weekly, before the list gets long:
+
+```bash
+python3 tools/company_boards.py                      # writes data/company_boards.csv
+python3 tools/company_boards.py --apply --dry-run    # after pasting links: show what would change
+python3 tools/company_boards.py --apply
+```
+
+In the CSV, paste each company's careers or job-list link in the `link` column, or write a short note if there
+isn't one. Greenhouse, Lever, Ashby, SmartRecruiters, Workable and Workday links add the job board. Anything else
+is saved so you aren't asked about that company again. Blank rows stay on the list, so doing a few at a time is fine.
 
 ### Step 7. Add to your tracker, review, and tune
 
@@ -308,6 +324,7 @@ tools/
   migrate_tracker.py    Copies an existing tracker (any layout) into the template
   import_tracker.py     Reads your tracker: skip tracked jobs, add new companies
   add_companies.py      Adds companies by name or from a list collected on a job site
+  company_boards.py     Weekly lookup of companies that have no job board
   discover_companies.py Finds Greenhouse, Lever and Ashby companies with jobs matching your titles
   add_to_tracker.py     Adds every qualifying job to your Excel or Google Sheets tracker (Status New)
   tracker_io.py         Reads and writes Excel, CSV and Google Sheets trackers

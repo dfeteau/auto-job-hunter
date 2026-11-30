@@ -32,6 +32,9 @@ need for the task: their tracker, resume, or `reports/report_YYYY-MM-DD.md`.
    (0 to 100, required qualifications weighted most, never invent experience) and a line or two in Assistant
    Notes (best overlap, biggest gap, flags). Give a short summary of the top jobs; they review in the tracker,
    set Status and write their reasons in Notes.
+   If the report starts with the weekly reminder about companies without a job board, offer to work through a
+   batch: `python3 tools/company_boards.py`, fill the `link` column of `data/company_boards.csv`, then
+   `--apply --dry-run` and `--apply`.
 3. **Review pass:** when they've finished reviewing, read their Status and Notes, look for patterns in what
    they skip or apply to, ask short questions, and suggest `profile.json` changes. Change nothing until they agree.
 4. **More companies from any job site:** when they name a site (or their list is short), search it for their

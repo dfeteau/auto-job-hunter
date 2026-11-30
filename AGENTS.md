@@ -93,7 +93,9 @@ Don't ask the person to approve jobs one at a time. With 25 qualifying jobs that
 Everything that qualifies goes into the tracker, and they review it there at their own pace.
 
 1. They run `python3 run_daily.py` (or you do). It saves `reports/report_YYYY-MM-DD.md`.
-2. Read the report:
+2. Read the report. If it starts with **Weekly reminder: companies without a job board**, tell them how many
+   there are and offer to work through some now, before the list gets long. Follow "Companies without a job
+   board" below. If they'd rather not, move on; it comes back in a week.
    - **Summary:** found, excluded by their criteria, already in their tracker, qualifying. These add up.
    - **Excluded, by reason** and the **detail** table: if a reason looks too strict (for example many good jobs
      dropped as "Onsite in home area"), point it out and offer the matching `profile.json` change.
@@ -115,6 +117,18 @@ Everything that qualifies goes into the tracker, and they review it there at the
    (title words, industries, companies, location, salary, Fit Score gate) and make them only after they agree.
 8. Later, when they apply, get rejected, interview or get an offer, update the row's Status and dates if they
    ask you to.
+
+## Companies without a job board
+
+The report reminds them weekly. `python3 tools/company_boards.py` writes `data/company_boards.csv`, newest first.
+
+1. Take a manageable batch (10 to 20). For each company, find its careers page and the address of its job list.
+   Use your browser or search if you have one; otherwise they paste the links. The rules under "Finding companies
+   on other job sites" apply: go slowly, never solve security checks, never sign in for them.
+2. Put the link in the `link` column. If there is no outside job list, write a short note ("internal system",
+   "closed"). Check that the page belongs to the right company. Leave blank anything you couldn't check.
+3. Run `python3 tools/company_boards.py --apply --dry-run`, show them the result, then run it with `--apply`.
+4. After the next daily run, open one job link from each new board to confirm it's the right company.
 
 ## Resume Match
 
@@ -248,6 +262,7 @@ and run `find_boards.py`, so future postings there are found automatically.
 | `tools/migrate_tracker.py` | Copies an existing tracker into the template |
 | `tools/import_tracker.py` | Reads the tracker: fills `seen.json`, adds companies |
 | `tools/add_companies.py` | Adds companies by name or from a .txt/.csv list (`--source`, `--dry-run`); fills in job boards from apply links |
+| `tools/company_boards.py` | Weekly lookup of companies with no job board (`--apply` saves the links) |
 | `tools/discover_companies.py` | Finds Greenhouse, Lever and Ashby companies with jobs matching their criteria (Common Crawl index, then a live check) |
 | `tools/add_to_tracker.py` | Adds every qualifying job to an Excel or Google Sheets tracker (Status New), then updates `seen.json` |
 | `tools/tracker_io.py` | Reads and writes Excel, CSV and Google Sheets trackers |

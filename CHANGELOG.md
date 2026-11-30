@@ -3,6 +3,12 @@
 Notable changes to auto-job-hunter, newest first. If you made your own copy from the template,
 compare this list with your copy to see what's new. Full history is on the Commits page on GitHub.
 
+## 1.10.0 (2026-11-30)
+
+### Added
+- **Weekly reminder to look up companies without a job board.** Once a week, `run_daily.py` starts the report with how many companies aren't being searched, the newest names and what to do. Why: the list grows quietly, and looking up hundreds at once is a big job.
+- **`tools/company_boards.py`.** Writes `data/company_boards.csv` for you to paste careers links into, and `--apply` adds the job boards it can read. Other links and notes are saved so you aren't asked about those companies again.
+
 ## 1.9.0 (2026-10-29)
 
 ### Added

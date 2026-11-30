@@ -6,6 +6,9 @@ __pycache__/
 config/profile.backup.json
 data/run_stats/
 data/discovery/
+data/company_boards.csv
+data/board_reminder.json
+data/companies.backup.json
 reports/*
 !reports/.gitkeep
 tracker/
